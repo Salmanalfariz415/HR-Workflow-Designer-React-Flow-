@@ -1,16 +1,76 @@
-# React + Vite
+# HR Workflow Designer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A visual workflow builder that allows HR admins to design, configure, and simulate internal workflows such as onboarding, approvals, and automated actions using a node-based interface.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+* Drag-and-drop workflow canvas using React Flow
+* Five node types: Start, Task, Approval, Automated Step, End
+* Dynamic node configuration panel based on node type
+* Real-time connection and deletion of nodes and edges
+* Mock API integration for automation actions and workflow simulation
+* Workflow simulation panel with execution logs and JSON serialization
+* Scalable state management using Zustand
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* React (Vite)
+* React Flow
+* Zustand
+* JavaScript
+
+---
+
+## Architecture
+
+The application is designed with a clean and modular architecture:
+
+* components/ → UI and node components
+* nodes/ → reusable node definitions
+* hooks/ → encapsulated logic (automations, simulation)
+* store/ → centralized workflow state using Zustand
+* api/ → mock API layer
+* utils/ → configuration and constants
+
+The system separates canvas rendering, node logic, and API interactions to ensure scalability and maintainability.
+
+---
+
+## How to Run
+
+npm install
+npm run dev
+
+---
+
+## Design Decisions
+
+* Used modular node components to allow easy addition of new node types
+* Centralized state using Zustand to maintain consistency across canvas and forms
+* Implemented mock APIs to simulate backend behavior without adding unnecessary complexity
+* Prioritized functionality, extensibility, and architecture over UI perfection due to time constraints
+
+---
+
+## Completed Scope
+
+* Workflow canvas with drag-and-drop nodes
+* Node connection and deletion
+* Node configuration panel
+* Automation selection via mock API
+* Workflow simulation with execution logs
+
+---
+
+## Future Improvements
+
+* Workflow validation and error highlighting
+* Undo/Redo functionality
+* Backend persistence for workflows
+* Improved UI/UX and accessibility
+
+---
